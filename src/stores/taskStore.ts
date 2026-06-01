@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import type { PromotionTask, TaskStatus, Platform, Priority, AutoSyncResult } from '@/types'
+import type { PromotionTask, TaskStatus, Platform, AutoSyncResult, TaskResult } from '@/types'
 import { fetchHackerNewsStats } from '@/utils/autoSync'
 
 function generateId(): string {

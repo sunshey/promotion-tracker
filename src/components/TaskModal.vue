@@ -121,7 +121,25 @@ import { X } from 'lucide-vue-next'
 import { useTaskStore } from '@/stores/taskStore'
 import { PLATFORM_CONFIGS } from '@/utils/platformConfig'
 import { extractExternalId } from '@/utils/autoSync'
-import type { PromotionTask, Platform } from '@/types'
+import type { PromotionTask, Platform, TaskStatus, Priority } from '@/types'
+
+interface FormData {
+  title: string
+  platform: Platform
+  content: string
+  url: string
+  status: TaskStatus
+  priority: Priority
+  plannedAt: string
+  tags: string[]
+  autoSync: boolean
+  result: {
+    views: number | undefined
+    likes: number | undefined
+    comments: number | undefined
+    clicks: number | undefined
+  }
+}
 
 const props = defineProps<{
   modelValue: boolean
@@ -136,24 +154,24 @@ const tagInput = ref('')
 
 const isEdit = computed(() => !!props.editTask)
 
-function defaultForm() {
+function defaultForm(): FormData {
   const now = new Date()
   now.setMinutes(now.getMinutes() - now.getTimezoneOffset())
   return {
     title: '',
-    platform: 'reddit' as Platform,
+    platform: 'reddit',
     content: '',
     url: '',
-    status: 'todo' as const,
-    priority: 'medium' as const,
+    status: 'todo',
+    priority: 'medium',
     plannedAt: now.toISOString().slice(0, 16),
-    tags: [] as string[],
+    tags: [],
     autoSync: false,
     result: { views: undefined, likes: undefined, comments: undefined, clicks: undefined },
   }
 }
 
-const form = ref(defaultForm())
+const form = ref<FormData>(defaultForm())
 
 watch(() => props.editTask, (task) => {
   if (task) {

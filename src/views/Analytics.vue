@@ -97,7 +97,6 @@ const overviewStats = computed(() => {
   const total = store.tasks.length
   const done = store.tasks.filter((t) => t.status === 'done').length
   const doing = store.tasks.filter((t) => t.status === 'doing').length
-  const todo = store.tasks.filter((t) => t.status === 'todo').length
 
   const totalLikes = store.tasks.reduce((sum, t) => sum + (t.result?.likes || 0), 0)
   const totalComments = store.tasks.reduce((sum, t) => sum + (t.result?.comments || 0), 0)

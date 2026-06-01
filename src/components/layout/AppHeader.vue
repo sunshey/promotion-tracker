@@ -64,7 +64,6 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useRoute } from 'vue-router'
 import {
   TrendingUp,
   LayoutDashboard,
@@ -77,7 +76,6 @@ import {
 } from 'lucide-vue-next'
 import TaskModal from '@/components/TaskModal.vue'
 
-const route = useRoute()
 const showAddModal = ref(false)
 const isDark = ref(document.documentElement.classList.contains('dark'))
 
